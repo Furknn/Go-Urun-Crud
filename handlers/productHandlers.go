@@ -33,8 +33,8 @@ func PostProductHandler(w http.ResponseWriter, r *http.Request) {
 	err := json.NewDecoder(r.Body).Decode(&product)
 	CheckError(err)
 	product.CreatedAt = time.Now()
-	product.ID = id
 	id = id + 1
+	product.ID = id
 	productStore[strconv.Itoa(id)] = product
 
 	data, err := json.Marshal(product)
@@ -69,7 +69,7 @@ func DeleteProductHandler(w http.ResponseWriter, r *http.Request) {
 	if _, ok := productStore[key]; ok {
 		delete(productStore, key)
 	} else {
-		log.Printf(key, " Dğeri bulunamadı")
+		log.Printf("%s değeri bulunamadı", key)
 	}
 	w.WriteHeader(http.StatusOK)
 }
@@ -90,7 +90,7 @@ func PutProductHandler(w http.ResponseWriter, r *http.Request) {
 		delete(productStore, key)
 		productStore[key] = updateProduct
 	} else {
-		log.Printf(key, " Dğeri bulunamadı")
+		log.Printf("%s değeri bulunamadı", key)
 	}
 	w.WriteHeader(http.StatusOK)
 }
